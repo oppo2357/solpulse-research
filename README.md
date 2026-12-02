@@ -1,5 +1,6 @@
 # SolPulse Research — Solana Launchpad Survival Study & Live Chart Embeds
 
+> **Live Demo**: https://solpulse-research-262249810904.us-central1.run.app  
 > **Data by [CoinGecko API](https://www.coingecko.com/en/api)** · Verified on-chain via **Solana Mainnet JSON-RPC**
 
 **SolPulse Research** is an open-source Solana data-journalism platform, empirical launchpad survival study, live self-updating SVG chart embed studio for writers, and noise-filtered daily market brief generator.

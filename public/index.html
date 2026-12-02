@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolPulse Research — Solana Launchpad Survival Study &amp; Live Chart Embeds</title>
+  <meta
+    name="description"
+    content="Empirical Solana launchpad liquidity survival study, live self-updating SVG chart embeds for writers, and automated daily long-tail research briefs powered by CoinGecko API."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div class="edition-meta mono">
+          <span>SOLANA ON-CHAIN RESEARCH DESK</span>
+          <span>·</span>
+          <span>SLOT <strong id="hdr-slot">—</strong></span>
+          <span>·</span>
+          <span>SOL <strong id="hdr-sol">—</strong></span>
+        </div>
+        <div class="masthead-actions">
+          <button class="btn btn-subtle btn-xs" id="btn-open-key">API Key</button>
+          <a class="cg-badge" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Data by CoinGecko API</a>
+        </div>
+      </div>
+
+      <div class="masthead-title-row">
+        <div>
+          <h1 class="publication-title">SolPulse Research</h1>
+          <p class="publication-dek">Empirical liquidity survival studies, live writer chart embeds &amp; daily Solana long-tail briefs.</p>
+        </div>
+        <nav class="editorial-nav" aria-label="Research sections">
+          <button class="nav-link is-active" data-tab="survival" id="tab-btn-survival">Launchpad Survival Study</button>
+          <button class="nav-link" data-tab="embed" id="tab-btn-embed">Writer Chart Studio</button>
+          <button class="nav-link" data-tab="brief" id="tab-btn-brief">Daily Brief &amp; X Thread</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: EMPIRICAL LAUNCHPAD SURVIVAL STUDY -->
+    <section class="tab-panel is-active" id="panel-survival" role="region" aria-label="Solana Launchpad Survival Study">
+      <div class="article-hero">
+        <div class="kicker">EMPIRICAL RESEARCH · LIVE SOLANA COHORT ANALYSIS</div>
+        <h2 class="article-headline" id="study-headline">How Many Newly Launched Solana Pools Actually Keep Real Liquidity?</h2>
+        <p class="article-lead">
+          Live cross-sectional comparison of newly created Solana launchpad pools versus established active DEX markets, stripping out spoofed-reserve anomalies and auditing SPL mint revocation directly via Solana Mainnet JSON-RPC.
+        </p>
+        <div class="study-controls">
+          <button class="btn btn-primary" id="btn-refresh-study">Recompute Live Cohort Study</button>
+          <button class="btn btn-subtle" id="btn-export-study">Export Dataset (JSON)</button>
+          <span class="mono meta-note" id="study-timestamp">Loading live CoinGecko + Solana RPC data...</span>
+        </div>
+      </div>
+
+      <div class="stat-ribbon">
+        <div class="stat-box">
+          <span class="stat-label">New Launches >= $10k TVL</span>
+          <strong class="stat-num mono accent-burgundy" id="st-surv10k">—</strong>
+          <span class="stat-sub" id="st-cohort-n">New launch cohort</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Median Launch TVL</span>
+          <strong class="stat-num mono" id="st-new-med">—</strong>
+          <span class="stat-sub" id="st-est-med">vs Established median</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Revoked Mint Authority</span>
+          <strong class="stat-num mono accent-navy" id="st-revoked">—</strong>
+          <span class="stat-sub">Live Solana RPC audit</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Spoofed Reserves Stripped</span>
+          <strong class="stat-num mono" id="st-spoofed">—</strong>
+          <span class="stat-sub" id="st-top-venue">Top clean flow venue</span>
+        </div>
+      </div>
+
+      <div class="editorial-grid">
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <h3>Figure 1. Liquidity Depth Survival Curve (Clean Pools Only)</h3>
+              <p class="figure-sub">Share of pools holding at least each USD TVL threshold — New Launches vs. Established Active Solana Pools.</p>
+            </div>
+            <div class="legend-row">
+              <span class="leg"><i class="dot dot-burgundy"></i>New Launches</span>
+              <span class="leg"><i class="dot dot-navy"></i>Established Active</span>
+            </div>
+          </div>
+          <canvas id="survival-canvas" width="760" height="290"></canvas>
+          <div class="figure-foot">
+            <span>Source: CoinGecko Onchain API (Solana new_pools, trending_pools, pools) &amp; Solana Mainnet RPC</span>
+            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Data by CoinGecko API</a>
+          </div>
+        </div>
+
+        <aside class="findings-card">
+          <div class="kicker">KEY EDITORIAL FINDINGS</div>
+          <h3>What the Live Numbers Mean</h3>
+          <ul class="findings-list" id="study-findings-list">
+            <li>Computing empirical liquidity cohort metrics...</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="table-section">
+        <div class="section-head">
+          <h3>Table 1. Survival Rate, Median Depth &amp; Turnover Efficiency by Solana Venue / Launchpad</h3>
+          <span class="mono meta-note">Sorted by clean 24h volume · Spoofed reserves excluded from medians</span>
+        </div>
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Solana Venue / Launchpad</th>
+                <th class="num">Pools</th>
+                <th class="num">&gt;= $10k TVL</th>
+                <th class="num">&gt;= $50k TVL</th>
+                <th class="num">Median TVL</th>
+                <th class="num">Median 24h Vol</th>
+                <th class="num">Total Clean Vol</th>
+                <th class="num">Med Turnover</th>
+                <th class="num">Avg Buy %</th>
+              </tr>
+            </thead>
+            <tbody id="venue-table-body">
+              <tr><td colspan="9" class="empty-cell">Loading Solana launchpad survival breakdown...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WRITER EMBEDDABLE LIVE CHART STUDIO -->
+    <section class="tab-panel" id="panel-embed" role="region" aria-label="Live Chart Embed Studio for Writers">
+      <div class="article-hero compact">
+        <div class="kicker">PUBLISHING TOOLKIT · SELF-UPDATING LIVE EMBEDS</div>
+        <h2 class="article-headline">Live Solana Chart Embeds for Newsletters, Blogs &amp; Research Reports</h2>
+        <p class="article-lead">
+          Generate drop-in, self-updating SVG charts for Substack, Mirror, Markdown docs, or GitHub READMEs. Every chart pulls live CoinGecko OHLCV, TVL, volume, and buy/sell order flow on demand.
+        </p>
+      </div>
+
+      <div class="studio-layout">
+        <aside class="studio-controls">
+          <div class="form-group">
+            <label for="em-pool">Solana Pool Address</label>
+            <input type="text" id="em-pool" value="49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6" />
+          </div>
+          <div class="preset-row">
+            <button class="chip-btn em-preset is-active" data-pool="49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6">NVDAx / USDC</button>
+            <button class="chip-btn em-preset" data-pool="Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE">SOL / USDC</button>
+            <button class="chip-btn em-preset" data-pool="8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF">TSLAx / USDC</button>
+            <button class="chip-btn em-preset" data-pool="GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV">CRCLx / USDC</button>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="em-theme">Editorial Theme</label>
+              <select id="em-theme">
+                <option value="editorial" selected>Editorial Cream (Light)</option>
+                <option value="ink">Night Ink (Dark)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="em-window">Chart Window</label>
+              <select id="em-window">
+                <option value="24h">24 Hours (1h)</option>
+                <option value="7d" selected>7 Days (1h)</option>
+                <option value="30d">30 Days (1d)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary full-width" id="btn-render-embed">Render Live SVG Embed</button>
+
+          <div class="snippet-box">
+            <div class="snippet-head">
+              <span class="kicker">MARKDOWN / SUBSTACK / GITHUB</span>
+              <button class="btn btn-subtle btn-xs" id="btn-copy-md-embed">Copy</button>
+            </div>
+            <pre class="code-snippet mono" id="em-md-code"></pre>
+          </div>
+
+          <div class="snippet-box">
+            <div class="snippet-head">
+              <span class="kicker">HTML BLOG EMBED</span>
+              <button class="btn btn-subtle btn-xs" id="btn-copy-html-embed">Copy</button>
+            </div>
+            <pre class="code-snippet mono" id="em-html-code"></pre>
+          </div>
+        </aside>
+
+        <div class="studio-preview">
+          <div class="figure-head">
+            <h3>Live Rendered SVG Output (`/embed/chart.svg`)</h3>
+            <a id="em-open-raw" href="/embed/chart.svg" target="_blank" rel="noopener noreferrer" class="meta-note">Open raw SVG ↗</a>
+          </div>
+          <div class="svg-stage">
+            <img id="em-preview-img" alt="Live Solana pool SVG chart powered by CoinGecko API" />
+          </div>
+          <div class="figure-foot">
+            <span>Cached 120s at edge · Always fresh when readers open your article</span>
+            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Data by CoinGecko API</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AUTOMATED DAILY BRIEF & X THREAD -->
+    <section class="tab-panel" id="panel-brief" role="region" aria-label="Automated Daily Market Brief and X Thread">
+      <div class="article-hero compact">
+        <div class="kicker">AUTOMATED NEWSROOM · NOISE-FILTERED DAILY EDITION</div>
+        <h2 class="article-headline" id="brief-headline">Daily Solana Long-Tail Market Pulse</h2>
+        <div class="study-controls">
+          <button class="btn btn-primary" id="btn-refresh-brief">Regenerate Live Daily Brief</button>
+          <button class="btn btn-subtle" id="btn-copy-brief-md">Copy Markdown Report</button>
+          <button class="btn btn-subtle" id="btn-copy-thread">Copy 4-Post X Thread</button>
+        </div>
+      </div>
+
+      <div class="brief-grid">
+        <div class="figure-card">
+          <div class="figure-head">
+            <h3>Publishable Markdown Research Edition</h3>
+            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" class="meta-note">Data by CoinGecko API</a>
+          </div>
+          <pre class="brief-pre mono" id="brief-md-pre">Generating live Solana market brief...</pre>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-head">
+            <h3>Ready-to-Publish 4-Post X Thread</h3>
+            <span class="meta-note">Strictly filtered: TVL &gt;= $25k, zero micro-cap spam</span>
+          </div>
+          <div class="thread-list" id="brief-thread-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>SolPulse Research · Open-Source Solana Data Journalism &amp; Embeddable Charts (MIT License)</span>
+      <span>
+        Live pool, OHLCV &amp; market data powered by
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer"><strong>Data by CoinGecko API</strong></a>
+        · Solana Mainnet RPC verification
+      </span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop is-hidden" id="key-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="figure-head" style="padding:0 0 10px;border:none;">
+        <h3>CoinGecko API Key (Session Only)</h3>
+        <button class="btn btn-subtle btn-xs" id="btn-close-key">Close</button>
+      </div>
+      <div class="form-group">
+        <label for="cg-tier">Tier</label>
+        <select id="cg-tier">
+          <option value="public">Public (No Key)</option>
+          <option value="pro">Analyst / Lite / Pro (x-cg-pro-api-key)</option>
+          <option value="demo">Demo (x-cg-demo-api-key)</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label for="cg-key">API Key</label>
+        <input type="password" id="cg-key" placeholder="CG-..." autocomplete="off" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn btn-subtle" id="btn-clear-key">Reset</button>
+        <button class="btn btn-primary" id="btn-save-key">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
